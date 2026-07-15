@@ -1,0 +1,54 @@
+; Pico XR ADB WinUSB driver (based on Google android_winusb)
+[Version]
+Signature = "$Windows NT$"
+Class = AndroidUsbDeviceClass
+ClassGuid = {3F966BD9-FA04-4ec5-991C-D326973B5128}
+Provider = %ProviderName%
+DriverVer = 07/15/2026,1.0.0.0
+
+[ClassInstall32]
+Addreg = AndroidWinUsbClassReg
+
+[AndroidWinUsbClassReg]
+HKR,,,0,%ClassName%
+HKR,,Icon,,-1
+
+[Manufacturer]
+%ProviderName% = Pico, NTamd64
+
+[Pico.NTamd64]
+; Pico XR family VID=2D40
+%SingleAdbInterface%        = USB_Install, USB\VID_2D40&PID_00B7
+%CompositeAdbInterface%     = USB_Install, USB\VID_2D40&PID_00B7&MI_01
+%SingleAdbInterface%        = USB_Install, USB\VID_2D40&PID_0001
+%CompositeAdbInterface%     = USB_Install, USB\VID_2D40&PID_0001&MI_01
+%SingleAdbInterface%        = USB_Install, USB\VID_2D40&PID_0002
+%CompositeAdbInterface%     = USB_Install, USB\VID_2D40&PID_0002&MI_01
+%SingleAdbInterface%        = USB_Install, USB\VID_2D40&PID_0010
+%CompositeAdbInterface%     = USB_Install, USB\VID_2D40&PID_0010&MI_01
+%SingleAdbInterface%        = USB_Install, USB\VID_2D40&PID_0011
+%CompositeAdbInterface%     = USB_Install, USB\VID_2D40&PID_0011&MI_01
+; Some firmwares expose Google VID in ADB mode
+%SingleAdbInterface%        = USB_Install, USB\VID_18D1&PID_4EE7
+%CompositeAdbInterface%     = USB_Install, USB\VID_18D1&PID_4EE7&MI_01
+%CompositeAdbInterface%     = USB_Install, USB\VID_18D1&PID_4EE2&MI_01
+
+[USB_Install]
+Include = winusb.inf
+Needs   = WINUSB.NT
+
+[USB_Install.Services]
+Include = winusb.inf
+Needs   = WINUSB.NT.Services
+
+[USB_Install.HW]
+AddReg = DeviceInterface_AddReg
+
+[DeviceInterface_AddReg]
+HKR,,DeviceInterfaceGUIDs,0x10000,"{F72FE0D4-CBCB-407d-8814-9ED673D0DD6B}"
+
+[Strings]
+ProviderName            = "Pico XR (hack)"
+ClassName               = "Android Device"
+SingleAdbInterface      = "Pico ADB Interface"
+CompositeAdbInterface   = "Pico Composite ADB Interface"

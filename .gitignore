@@ -1,0 +1,19 @@
+# 运行时产生
+recordings/
+__pycache__/
+*.pyc
+*.pyo
+.Python
+.venv/
+venv/
+
+# 调试/冗余二进制（运行不需要）
+tools/PC-Service-win/SDKDemo/
+*.pdb
+*.ilk
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
